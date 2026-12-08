@@ -1,0 +1,19 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 本地调试产物（截图、原始 GeoJSON 缓存）
+.cache
+.verify
+
+# 本地工具目录（模型下载缓存、编辑器会话、AI 工作区记忆）
+.qoder-input-files
+.workbuddy-ai
