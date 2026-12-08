@@ -51,6 +51,7 @@ src/
 │  ├─ Containers.tsx      集装箱堆场（6 个实例，按材质改色区分）
 │  ├─ Forklift.tsx        平衡重叉车 GLB，国内仓 / 海外仓各一辆
 │  ├─ Warehouse.tsx       带装卸月台的货仓 GLB（月台门朝 +Z，自带月台卡车已隐藏）
+│  ├─ SeaLife.tsx         海面生物：鲨鱼 / 鳐鱼绕圈巡游（带各自的骨骼游动动画）
 │  ├─ gltf.ts             统一的 useGLTF 入口，把 Draco 解码器指向 public/draco/
 │  ├─ StudioEnv.tsx       程序化环境贴图（PMREM + RoomEnvironment），给 GLB 的金属/玻璃材质做反射
 │  ├─ NodeMarker.tsx      节点光柱、光环、点击热区
@@ -105,6 +106,9 @@ scripts/
 - **真实仓库模型**：`public/models/warehouse-with-loading-docks.glb`（vinish.dev，CC BY 4.0）替换了原来的方块体块，
   国内集货仓、美国海外仓各一栋；按场地宽归一化到 3.2 个世界单位、底部贴地、月台门朝 +Z，
   模型自带的月台卡车（Trailer/Cab 材质）在加载时移除，避免和场景里的揽收卡车打架。
+- **海面生物**：`mako-shark` / `spotted-eagle-ray` 两个 GLB 在中美之间的开阔海域绕圈巡游，
+  各自播放模型自带的 `Swim` 骨骼动画（`AnimationMixer`），按“头部 +Z”对齐圆周切线；
+  鲨鱼背部露出水面，鳐鱼平浮在水面上。
 - **信息卡**：每个节点固定字段（适用产品 / 标准时效 / 关键单证 / 常见异常 / 客户配合 / CTA），HTML 渲染。
 - **2D 降级**：窄屏（≤860px）、低端机（内存/核心数 ≤4）或无 WebGL 时自动切 2D 流程长图，并提供「仍然加载 3D」入口。
 - **SEO 兜底**：首屏下的 `#flow` 区域用 `<article>` + `<dl>` 输出全部节点文案，`<noscript>` 里也有摘要。

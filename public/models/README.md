@@ -8,6 +8,8 @@
 | cargo-container-fd73bc.glb | Polyfork（CC BY 4.0） | 标准集装箱，712 三角面、单材质、85 KB，长边在 Z；实例化 6 个，颜色靠克隆材质改 baseColor |
 | counterbalance-forklift.glb | vinish.dev（CC BY 4.0） | 平衡重叉车，4.2k 三角面、9 个材质、1 张贴图、155 KB；货叉朝 +Z |
 | warehouse-with-loading-docks.glb | vinish.dev（CC BY 4.0） | 带装卸月台的货仓，18.2k 三角面、20 个材质、8 张贴图、896 KB；月台门朝 +Z，模型自带的月台卡车已隐藏 |
+| mako-shark.glb | vinish.dev（CC BY 4.0） | 尖吻鲭鲨，15k 三角面、7 个材质、带 Swim/Idle 骨骼动画、421 KB；头朝 +Z |
+| spotted-eagle-ray.glb | vinish.dev（CC BY 4.0） | 纳氏鹞鲼，27k 三角面、7 个材质、带 Swim/Idle 动画、652 KB；头朝 +Z |
 
 命名规范：`node01_cn_warehouse.glb`、`vehicle_air_cargo.glb`、`vehicle_sea_container_ship.glb`。
 单位米、原点在底部中心、朝向 +Z（Blender 里朝 -Y 即可，导出时 glTF 会自动转成 +Z 朝前）。

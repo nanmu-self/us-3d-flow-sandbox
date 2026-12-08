@@ -19,8 +19,6 @@ interface CreatureProps {
   speed: number
   phase: number
   bob: number
-  /** 半透明材质（水母）：关掉深度写入，避免透明面互相硬切 */
-  translucent?: boolean
 }
 
 function Creature({
@@ -34,7 +32,6 @@ function Creature({
   speed,
   phase,
   bob,
-  translucent = false,
 }: CreatureProps) {
   const { scene, animations } = useGLTF(url)
   const group = useRef<THREE.Group>(null)
@@ -51,20 +48,9 @@ function Creature({
     const scaled = new THREE.Box3().setFromObject(clone)
     clone.position.set(-(scaled.min.x + scaled.max.x) / 2, 0, -(scaled.min.z + scaled.max.z) / 2)
 
-    if (translucent) {
-      clone.traverse((child) => {
-        const mesh = child as THREE.Mesh
-        if (!mesh.isMesh) return
-        const list = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
-        list.forEach((item) => {
-          item.transparent = true
-          item.depthWrite = false
-        })
-      })
-    }
 
     return clone
-  }, [scene, axis, target, translucent])
+  }, [scene, axis, target])
 
   useEffect(() => {
     if (!animations.length) return
@@ -114,7 +100,7 @@ export function SeaLife() {
       <Creature
         url="/models/mako-shark.glb"
         axis="z"
-        target={0.55}
+        target={0.7}
         clip="Swim"
         y={0.04}
         center={[-1.0, 3.0]}
@@ -128,29 +114,14 @@ export function SeaLife() {
       <Creature
         url="/models/spotted-eagle-ray.glb"
         axis="x"
-        target={0.7}
+        target={0.85}
         clip="Swim"
         y={0.03}
-        center={[1.8, -3.2]}
-        radius={1.4}
+        center={[0.9, 2.3]}
+        radius={1.2}
         speed={0.13}
         phase={2.1}
         bob={0.012}
-      />
-
-      {/* 海月水母：伞盖浮出水面，触手沉在水下 */}
-      <Creature
-        url="/models/moon-jellyfish-0fa43c.glb"
-        axis="y"
-        target={0.62}
-        clip="Swim"
-        y={-0.3}
-        center={[-3.6, 4.0]}
-        radius={0.5}
-        speed={0.06}
-        phase={1.2}
-        bob={0.02}
-        translucent
       />
     </group>
   )

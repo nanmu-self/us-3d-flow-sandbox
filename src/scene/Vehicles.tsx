@@ -41,7 +41,8 @@ export function Vehicles({
 
     group.position.copy(point)
     group.position.y += yOffset
-    lookAt.copy(point).add(tangent)
+    // 朝向要从「已经下移过的实际位置」出发，否则船会被瞄准高处的航线点而抬头
+    lookAt.copy(group.position).add(tangent)
     group.lookAt(lookAt)
 
     // 出港 / 到港时淡入淡出，避免循环回起点时「瞬移」

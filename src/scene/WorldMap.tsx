@@ -16,7 +16,7 @@ export function WorldMap() {
         <meshBasicMaterial map={map} toneMapped={false} />
       </mesh>
 
-      <OceanSurface mask={mask} />
+      <OceanSurface map={map} mask={mask} />
     </group>
   )
 }
